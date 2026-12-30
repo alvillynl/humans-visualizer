@@ -194,6 +194,6 @@ Distributed under the Apache 2.0 License. See [`LICENSE`](LICENSE) for details.
 
 ## 👤 Author
 
-**Concept & Idea - [Kamertone](https://github.com/kamertone)**
+**Concept & Idea - [Kamertone](https://github.com/kamertone)** XD
 
-**Implementation & Code - [Alvillynl](https://github.com/alvillynl)**
+**Implementation & Code - [Alvillynl](https://github.com/alvillynl)** 🎃
