@@ -6,27 +6,27 @@
 
 A high-performance, zero-dependency visualization tool that renders thousands of human silhouettes in real time using **C compiled to WebAssembly**. Built to make abstract statistics tangible.
 
-[![License: Apache 2.0]((https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![C11](https://shields.io)](src/)
-[![WebAssembly 32bit](https://shields.io)](dist/)
-[![Zero Dependencies](https://shields.io)](#)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![C11](https://img.shields.io/badge/C-C11-blue)](src/)
+[![WebAssembly](https://img.shields.io/badge/WebAssembly-wasm32-8b1525)](dist/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-none-green)](#)
 
-[**Live Demo**](https://github.io) ·
-[**Report Bug**](https://github.com) ·
-[**Request Feature**](https://github.com)
+[**Live Demo**](https://alvillynl.github.io/humans-visualizer/) ·
+[**Report Bug**](https://github.com/alvillynl/humans-visualizer/issues/new) ·
+[**Request Feature**](https://github.com/alvillynl/humans-visualizer/issues/new)
 
 </div>
 
 ---
 
-## 🎯 Why This Exists
+## Why This Exists
 
 When a headline says *"10,000 casualties"*, the brain compresses it into a single concept. This project refuses to let that happen. Every person is drawn as a **distinct silhouette** — head, torso, arms, legs, shadow — placed on a deterministic grid so the count on screen **always matches the count you typed**. No sampling, no approximation, no "meat blob".
 
 * Type `1` and see one human fill the screen.
 * Type `100000` and see what a number really looks like.
 
-## ✨ Features
+## Features
 
 | Feature | Implementation |
 |---|---|
@@ -39,7 +39,7 @@ When a headline says *"10,000 casualties"*, the brain compresses it into a singl
 | **Zero runtime deps** | One `.wasm` file + vanilla JS. No React, no Three.js, no npm |
 | **Human silhouettes** | Head, neck, trapezoid torso, slanted arms, thin legs, ground shadow |
 
-## 🏗️ Architecture
+## Architecture
 
 The pipeline is deliberately split so that heavy work never touches the main thread's render loop:
 
@@ -66,7 +66,7 @@ The pipeline is deliberately split so that heavy work never touches the main thr
 2. **Single `putImageData` call.** One bulk blit beats 100,000 `fillRect`/`arc` calls by orders of magnitude.
 3. **CSS compositor for interaction.** Zoom and pan mutate `canvas.style.transform`, which the GPU handles. The wasm code runs **only** when you press *Show*.
 
-## 🚀 Performance
+## Performance
 
 Measured on a 4000×4000 canvas, Release build, `-O3 -flto`:
 
@@ -79,14 +79,14 @@ Measured on a 4000×4000 canvas, Release build, `-O3 -flto`:
 
 Pan/zoom stays at 60 FPS at **any** count because it never re-renders.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **C11** → **WebAssembly (wasm32)** via Clang
 * **CMake + Ninja** build system with a custom wasm toolchain file
 * **Vanilla JS / HTML / CSS** — no frameworks, no bundler
 * **Python 3** — build orchestration and dev server (stdlib only)
 
-## 📦 Prerequisites
+## Prerequisites
 
 You need only standard tooling — **no libraries to download**:
 
@@ -104,7 +104,7 @@ ninja --version
 python --version
 ```
 
-## 🔨 Build
+## Build
 
 ### Windows (one click)
 
@@ -128,7 +128,7 @@ rm -rf build        # Linux/macOS
 python scripts/build.py
 ```
 
-## ▶️ Run Locally
+## ▶Run Locally
 
 Browsers block `fetch()` of `.wasm` over `file://`, so a local HTTP server is required (this is a dev-only step — production hosts serve over HTTP anyway):
 
@@ -144,7 +144,7 @@ Or build + serve in one command:
 python scripts/run.py
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 humans-visualizer/
@@ -170,7 +170,7 @@ humans-visualizer/
 └── README.md
 ```
 
-## 🧠 Design Decisions
+## Design Decisions
 
 * **Why not draw with `ctx.arc()`?**
   At 100k people that's 100k canvas state changes per frame — the main thread dies. Writing pixels into a flat buffer and doing one `putImageData` is ~1000× faster.
@@ -179,7 +179,7 @@ humans-visualizer/
 * **Why a grid instead of Poisson-disc sampling?**
   Poisson-disc (rejection sampling) cannot guarantee the requested count under density pressure — it silently under-renders. The grid makes count a hard invariant: the number you type is the number you see.
 
-## 🗺️ Roadmap
+## Roadmap
 
 * [ ] Animated crowd mode (people drift, showing scale of movement)
 * [ ] Export to PNG / SVG for reports
@@ -187,10 +187,12 @@ humans-visualizer/
 * [ ] Web Worker offload for counts > 500k
 * [ ] SIMD (`v128`) fill of the background buffer
 
-## 📜 License
+## License
 
 Distributed under the Apache 2.0 License. See [`LICENSE`](LICENSE) for details.
 
 ## 👤 Author
 
-**Alvillynl** — C / WebAssembly enthusiast.
+**Concept & Idea - [Kamertone](https://github.com/kamertone)**
+
+**Implementation & Code - [Alvillynl](https://github.com/alvillynl)**
