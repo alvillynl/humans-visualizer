@@ -6,7 +6,7 @@
 
 A high-performance, zero-dependency visualization tool that renders thousands of human silhouettes in real time using **C compiled to WebAssembly**. Built to make abstract statistics tangible.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-b41e32.svg)](LICENSE)
+[![License: Apache 2.0]((https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C11](https://shields.io)](src/)
 [![WebAssembly 32bit](https://shields.io)](dist/)
 [![Zero Dependencies](https://shields.io)](#)
