@@ -6,6 +6,7 @@
 
 A high-performance, zero-dependency visualization tool that renders thousands of human silhouettes in real time using **C compiled to WebAssembly**. Built to make abstract statistics tangible.
 
+[![Release](https://img.shields.io/github/v/release/alvillynl/humans-visualizer)](https://github.com/alvillynl/humans-visualizer/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![C11](https://img.shields.io/badge/C-C11-blue)](src/)
 [![WebAssembly](https://img.shields.io/badge/WebAssembly-wasm32-8b1525)](dist/)
